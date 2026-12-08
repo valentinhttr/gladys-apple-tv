@@ -1173,9 +1173,19 @@ def _self_test() -> None:
         f"keys actually sent: {sorted(name for _, name in calls)}"
     )
 
+    _self_test_pairing_pin()
     _self_test_unreachable_errors()
     _self_test_model_filter()
     _self_test_mediated_scan()
+
+
+def _self_test_pairing_pin() -> None:
+    """Exercise the local PIN step that failed with srptools 2 (forum #51)."""
+    from pyatv.auth.hap_srp import SRPAuthHandler
+
+    handler = SRPAuthHandler()
+    handler.initialize()
+    handler.step1(1234)
 
 
 def _self_test_unreachable_errors() -> None:

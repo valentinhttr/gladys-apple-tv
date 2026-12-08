@@ -16,6 +16,8 @@
 FROM node:26-bookworm-slim
 
 ARG PYATV_VERSION=0.18.0
+# pyatv 0.18 passes a positional session key that srptools 2 rejects (pyatv#2934).
+ARG SRPTOOLS_VERSION=1.0.1
 
 LABEL org.opencontainers.image.source="https://github.com/valentinhttr/gladys-apple-tv"
 LABEL org.opencontainers.image.description="Gladys Assistant integration for Apple TV"
@@ -33,7 +35,7 @@ RUN apt-get update \
     python3-dev \
   && python3 -m venv /opt/pyatv \
   && /opt/pyatv/bin/pip install --no-cache-dir --upgrade pip \
-  && /opt/pyatv/bin/pip install --no-cache-dir "pyatv==${PYATV_VERSION}" \
+  && /opt/pyatv/bin/pip install --no-cache-dir "pyatv==${PYATV_VERSION}" "srptools==${SRPTOOLS_VERSION}" \
   && apt-get purge --auto-remove -y build-essential python3-dev \
   && rm -rf /var/lib/apt/lists/* \
   && mkdir -p /data \
